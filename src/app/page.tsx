@@ -146,17 +146,15 @@ export default function Home() {
       <AppHeader activeTab={activeTab} onTabChange={setActiveTab} />
       <main className="flex-grow container mx-auto p-4 flex justify-center">
         <div className="w-full max-w-4xl">
-            <div className="h-[72px] mb-4">
+            <div className="h-20 mb-4">
                 <div className="flex flex-wrap gap-2 items-center">
-                    {(hasActiveFilters || isFinished) && (
-                        <Badge
-                          variant="secondary"
-                          onClick={handleReset}
-                          className="cursor-pointer"
-                        >
-                          <span className="font-semibold">Começar Novamente</span>
-                        </Badge>
-                    )}
+                    <Badge
+                      variant="secondary"
+                      onClick={handleReset}
+                      className="cursor-pointer"
+                    >
+                      <span className="font-semibold">Começar Novamente</span>
+                    </Badge>
                     {facets.map(({ attribute }) => {
                         const value = selectedFacets[attribute];
                         if (value === null || value === undefined) return null;
@@ -182,6 +180,8 @@ export default function Home() {
                         currentQuestion={currentQuestion}
                         onFacetSelect={handleFacetSelect}
                         getOptionsForQuestion={getOptionsForQuestion}
+                        selectedFacets={selectedFacets}
+                        productCatalog={productCatalog}
                     />
                   )
                 )}
