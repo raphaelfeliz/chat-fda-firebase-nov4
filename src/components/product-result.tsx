@@ -1,3 +1,4 @@
+
 'use client';
 import type { Product } from '@/lib/types';
 import { Button } from '@/components/ui/button';
@@ -31,9 +32,9 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
                     toast({
                         variant: "destructive",
                         title: "Erro ao gerar o resumo",
-                        description: "Não foi possível carregar o resumo dos produtos. Por favor, tente novamente.",
+                        description: "Não foi possível carregar o resumo dos produtos.",
                     });
-                    setSummary('Não foi possível gerar um resumo para estes produtos no momento.');
+                    setSummary('');
                 } finally {
                     setIsLoading(false);
                 }
@@ -48,26 +49,27 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
 
 
   return (
-    <Card className="w-full shadow-lg">
-      <CardHeader className="text-center">
+    <Card className="w-full shadow-none border-none bg-transparent">
+      <CardHeader className="text-center px-0 pt-0">
         <CardTitle className="text-3xl">Produtos Recomendados</CardTitle>
-        <CardDescription>
-            {isLoading ? (
-                <div className="flex items-center justify-center gap-2 mt-2">
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    <span>Analisando os melhores produtos para você...</span>
-                </div>
-            ) : (
-                summary || 'Estes são os produtos que melhor se encaixam no que você precisa.'
-            )}
-        </CardDescription>
+        { (isLoading || summary) &&
+          <CardDescription className="min-h-[40px] flex items-center justify-center">
+              {isLoading ? (
+                  <div className="flex items-center justify-center gap-2 mt-2">
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Analisando os melhores produtos...</span>
+                  </div>
+              ) : (
+                  summary
+              )}
+          </CardDescription>
+        }
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-0">
         <div className="space-y-8">
             <ProductList products={products} />
-            <div className="text-center pt-6 border-t">
-                <p className="text-muted-foreground mb-4">Não encontrou o que queria ou quer refinar a busca?</p>
-                <Button onClick={onReset}>Começar Novamente</Button>
+            <div className="text-center pt-8 mt-8 border-t">
+                <Button onClick={onReset} size="lg">Começar Novamente</Button>
             </div>
         </div>
       </CardContent>

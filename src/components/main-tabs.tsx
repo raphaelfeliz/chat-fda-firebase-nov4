@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -53,37 +54,33 @@ export function MainTabs({
   const hasSelections = Object.values(selectedFacets).some(v => v !== null && v !== undefined);
 
   return (
-    <Card className="w-full shadow-lg">
-        <CardHeader>
-            <CardTitle>Encontre seu Produto</CardTitle>
-            <CardDescription>
-                Responda as perguntas no modo Guiado ou converse com nosso Assistente de IA para encontrar o produto ideal.
-            </CardDescription>
-            {hasSelections && (
-                <div className="pt-4 flex flex-wrap gap-2 items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Filtros:</span>
-                    {Object.entries(selectedFacets).map(([key, value]) => {
-                        if (value === null || value === undefined) return null;
-                        return (
-                            <Badge key={key} variant="secondary">
-                                <span className="font-normal">{getFacetLabel(key)}:</span>&nbsp;
-                                <span className="font-semibold">{getOptionLabel(key, value as string)}</span>
-                            </Badge>
-                        )
-                    })}
-                </div>
-            )}
-        </CardHeader>
-        <CardContent>
+    <Card className="w-full shadow-none border-none bg-transparent">
+        {hasSelections && (
+          <CardHeader className="p-0 mb-4">
+            <div className="flex flex-wrap gap-2 items-center">
+                <span className="text-sm font-medium text-muted-foreground">Filtros:</span>
+                {Object.entries(selectedFacets).map(([key, value]) => {
+                    if (value === null || value === undefined) return null;
+                    return (
+                        <Badge key={key} variant="secondary">
+                            <span className="font-normal">{getFacetLabel(key)}:</span>&nbsp;
+                            <span className="font-semibold">{getOptionLabel(key, value as string)}</span>
+                        </Badge>
+                    )
+                })}
+            </div>
+          </CardHeader>
+        )}
+        <CardContent className="p-0">
             <Tabs defaultValue="deterministic" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="deterministic">
                         <Bot className="mr-2 h-4 w-4" />
-                        Modo Guiado
+                        Guiado
                     </TabsTrigger>
                     <TabsTrigger value="chat">
                         <Sparkles className="mr-2 h-4 w-4" />
-                        Assistente IA
+                        IA
                     </TabsTrigger>
                 </TabsList>
                 <TabsContent value="deterministic" className="mt-6">
@@ -94,23 +91,15 @@ export function MainTabs({
                     />
                 </TabsContent>
                 <TabsContent value="chat" className="mt-6">
-                    <div className="space-y-4">
-                        {aiAnswer && (
-                            <div className="p-4 bg-accent rounded-lg">
-                                <p className="text-sm text-accent-foreground">{aiAnswer}</p>
-                            </div>
-                        )}
-                        <p className="text-sm text-muted-foreground">Descreva o que você precisa ou faça uma pergunta sobre nossos produtos e serviços.</p>
-                        <ChatAiFlow 
-                            filteredProducts={filteredProducts} 
-                            setSelectedFacets={setSelectedFacets}
-                            onNewAnswer={setAiAnswer}
-                            calculateNextStep={calculateNextStep}
-                            setIsFinished={setIsFinished}
-                            setCurrentQuestion={setCurrentQuestion}
-                            setFilteredProducts={setFilteredProducts}
-                        />
-                    </div>
+                    <ChatAiFlow 
+                        filteredProducts={filteredProducts} 
+                        setSelectedFacets={setSelectedFacets}
+                        onNewAnswer={setAiAnswer}
+                        calculateNextStep={calculateNextStep}
+                        setIsFinished={setIsFinished}
+                        setCurrentQuestion={setCurrentQuestion}
+                        setFilteredProducts={setFilteredProducts}
+                    />
                 </TabsContent>
             </Tabs>
         </CardContent>

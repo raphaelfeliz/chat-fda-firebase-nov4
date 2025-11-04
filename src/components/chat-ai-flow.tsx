@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -108,6 +109,7 @@ export function ChatAiFlow({
 
   return (
     <Card className="w-full shadow-none border-none bg-transparent h-full flex flex-col">
+       <p className="text-sm text-muted-foreground mb-4">Descreva o que você precisa ou faça uma pergunta sobre nossos produtos.</p>
       <CardContent className="flex-grow flex flex-col gap-4 overflow-hidden p-0">
         <ScrollArea className="flex-grow pr-4 -mr-4" ref={scrollAreaRef}>
           <div className="space-y-4">
@@ -144,7 +146,7 @@ export function ChatAiFlow({
           <Input
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ex: 'Quero uma janela de correr de 2 folhas'"
+            placeholder="Ex: 'Janela de correr com 2 folhas'"
             disabled={isLoading}
             autoComplete="off"
           />

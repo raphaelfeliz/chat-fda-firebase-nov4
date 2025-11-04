@@ -1,8 +1,9 @@
+
 'use client';
 
 import Image from 'next/image';
 import type { Product } from '@/lib/types';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import Link from 'next/link';
@@ -40,18 +41,15 @@ export function ProductCard({ product }: ProductCardProps) {
                 </>
             )}
         </Carousel>
-        <div className="p-6">
-            <CardTitle>{product.name}</CardTitle>
-            <CardDescription>Cód: {product.id}</CardDescription>
-        </div>
+        
       </CardHeader>
-      <CardContent className="flex-grow p-6 pt-0">
-        <p className="text-sm text-muted-foreground mb-4">{product.description}</p>
+      <CardContent className="flex-grow p-6">
+        <CardTitle className="text-base leading-tight">{product.name}</CardTitle>
       </CardContent>
-      <CardFooter className="flex flex-col sm:flex-row justify-start items-stretch sm:items-center gap-2 bg-muted/30 p-4 border-t">
+      <CardFooter className="flex flex-col sm:flex-row justify-start items-stretch sm:items-center gap-2 p-4 border-t">
         <Button asChild className="flex-grow">
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            Negociar no WhatsApp
+            WhatsApp
           </a>
         </Button>
         <Button asChild variant="outline" className="flex-grow">

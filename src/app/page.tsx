@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { AppHeader } from '@/components/app-header';
@@ -5,6 +6,7 @@ import { MainTabs } from '@/components/main-tabs';
 import { ProductResult } from '@/components/product-result';
 import { productCatalog, facets } from '@/lib/product_data';
 import type { Product, ProductFacet, SelectedFacets } from '@/lib/types';
+import { Footer } from '@/components/footer';
 
 export default function Home() {
   const [selectedFacets, setSelectedFacets] = useState<SelectedFacets>({});
@@ -112,9 +114,9 @@ export default function Home() {
 
 
   return (
-    <div className="flex flex-col min-h-screen bg-secondary">
+    <div className="flex flex-col min-h-screen bg-background">
       <AppHeader />
-      <main className="flex-grow container mx-auto p-4 md:p-8 flex justify-center">
+      <main className="flex-grow container mx-auto p-4 flex justify-center">
         <div className="w-full max-w-4xl">
           {isFinished ? (
             <ProductResult products={filteredProducts} onReset={handleReset} />
@@ -134,9 +136,7 @@ export default function Home() {
           )}
         </div>
       </main>
-      <footer className="text-center p-4 text-muted-foreground text-sm">
-        <p>&copy; 2024 Fábrica do Alumínio. Todos os direitos reservados.</p>
-      </footer>
+      <Footer />
     </div>
   );
 }
