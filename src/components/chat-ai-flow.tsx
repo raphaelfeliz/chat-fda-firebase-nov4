@@ -100,7 +100,11 @@ export function ChatAiFlow({
 
     } catch (error) {
       console.error("AI chat error:", error);
-      const errorMessage: Message = { role: 'assistant', content: "Desculpe, ocorreu um erro ao processar sua solicitação. Tente novamente." };
+      let errorMessageContent = "Desculpe, ocorreu um erro ao processar sua solicitação.";
+      if (error instanceof Error) {
+        errorMessageContent = `Erro na API de IA: ${error.message}`;
+      }
+      const errorMessage: Message = { role: 'assistant', content: errorMessageContent };
       setMessages(prev => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
