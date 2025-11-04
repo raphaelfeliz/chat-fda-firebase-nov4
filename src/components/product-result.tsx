@@ -51,13 +51,13 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
   return (
     <Card className="w-full shadow-none border-none bg-transparent">
       <CardHeader className="text-center px-0 pt-0">
-        <CardTitle className="text-3xl">Produtos Recomendados</CardTitle>
+        <CardTitle className="text-2xl">Produtos Recomendados</CardTitle>
         { (isLoading || summary) &&
-          <CardDescription className="min-h-[40px] flex items-center justify-center">
+          <CardDescription className="min-h-[20px] flex items-center justify-center">
               {isLoading ? (
                   <div className="flex items-center justify-center gap-2 mt-2">
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Analisando os melhores produtos...</span>
+                      <span>Analisando...</span>
                   </div>
               ) : (
                   summary
@@ -68,7 +68,7 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
       <CardContent className="px-0">
         <div className="space-y-8">
             <ProductList products={products} />
-            <div className="text-center pt-8 mt-8 border-t">
+            <div className="text-center pt-4 mt-4 border-t">
                 <Button onClick={onReset} size="lg">Começar Novamente</Button>
             </div>
         </div>

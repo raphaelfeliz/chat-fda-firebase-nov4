@@ -7,6 +7,7 @@ import { ProductResult } from '@/components/product-result';
 import { productCatalog, facets } from '@/lib/product_data';
 import type { Product, ProductFacet, SelectedFacets } from '@/lib/types';
 import { Footer } from '@/components/footer';
+import { Badge } from '@/components/ui/badge';
 
 export default function Home() {
   const [selectedFacets, setSelectedFacets] = useState<SelectedFacets>({});
@@ -14,11 +15,24 @@ export default function Home() {
   const [filteredProducts, setFilteredProducts] = useState<Product[]>(productCatalog);
   const [isFinished, setIsFinished] = useState(false);
 
+  const getFacetLabel = (attribute: string) => {
+    const facet = facets.find(f => f.attribute === attribute);
+    return facet ? facet.question.replace('Qual', '').replace('O que você procura?', 'Tipo').trim() : attribute;
+  };
+
+  const getOptionLabel = (attribute: string, value: string) => {
+    const facet = facets.find(f => f.attribute === attribute);
+    if (!facet) return value;
+    const option = facet.options.find(o => o.value === value);
+    return option ? option.label : value;
+  };
+
+  const hasSelections = Object.values(selectedFacets).some(v => v !== null && v !== undefined);
+
   const calculateNextStep = useCallback((currentFilters: SelectedFacets): { nextQuestion: ProductFacet | null; availableProducts: Product[]; nextFilters: SelectedFacets } => {
     let availableProducts = productCatalog.filter(product => {
       return Object.entries(currentFilters).every(([key, value]) => {
         if (value === null || value === undefined) return true;
-        // Handle cases where a facet might not be relevant for a product
         if (!product.attributes.hasOwnProperty(key) && value) return false;
         return product.attributes[key] === value;
       });
@@ -28,7 +42,6 @@ export default function Home() {
     let nextFilters = { ...currentFilters };
 
     for (const facet of facets) {
-        // If facet is not yet selected
         if (nextFilters[facet.attribute] === undefined || nextFilters[facet.attribute] === null) {
             const relevantProductsForFacet = productCatalog.filter(product => {
                 return Object.entries(nextFilters).every(([key, value]) => {
@@ -40,7 +53,6 @@ export default function Home() {
 
             const options = [...new Set(relevantProductsForFacet.map(p => p.attributes[facet.attribute]).filter(Boolean))];
             
-            // Check if this facet is applicable for the current product selection
             const isApplicable = availableProducts.some(p => p.attributes.hasOwnProperty(facet.attribute));
 
             if (isApplicable && options.length > 1) {
@@ -49,17 +61,14 @@ export default function Home() {
             } else if (isApplicable && options.length === 1) {
                 if(nextFilters[facet.attribute] === null || nextFilters[facet.attribute] === undefined) {
                   nextFilters[facet.attribute] = options[0];
-                  // Re-filter products with the new auto-selected facet for the next iteration
                   availableProducts = availableProducts.filter(p => p.attributes[facet.attribute] === options[0]);
                 }
             } else if (!isApplicable) {
-                // If not applicable, set it to a "not applicable" state and continue
                 nextFilters[facet.attribute] = null;
             }
         }
     }
     
-    // Final check for finish state
     const isDone = facets.every(facet => {
       const val = nextFilters[facet.attribute];
       return val !== undefined;
@@ -118,6 +127,22 @@ export default function Home() {
       <AppHeader />
       <main className="flex-grow container mx-auto p-4 flex justify-center">
         <div className="w-full max-w-4xl">
+            <div className="h-[60px] mb-4">
+              {hasSelections && (
+                <div className="flex flex-wrap gap-2 items-center">
+                    <span className="text-sm font-medium text-muted-foreground">Filtros:</span>
+                    {Object.entries(selectedFacets).map(([key, value]) => {
+                        if (value === null || value === undefined) return null;
+                        return (
+                            <Badge key={key} variant="secondary">
+                                <span className="font-normal">{getFacetLabel(key)}:</span>&nbsp;
+                                <span className="font-semibold">{getOptionLabel(key, value as string)}</span>
+                            </Badge>
+                        )
+                    })}
+                </div>
+              )}
+            </div>
           {isFinished ? (
             <ProductResult products={filteredProducts} onReset={handleReset} />
           ) : (
@@ -128,10 +153,10 @@ export default function Home() {
               filteredProducts={filteredProducts}
               getOptionsForQuestion={getOptionsForQuestion}
               setSelectedFacets={setSelectedFacets}
+              calculateNextStep={calculateNextStep}
+              setIsFinished={setIsFinished}
               setCurrentQuestion={setCurrentQuestion}
               setFilteredProducts={setFilteredProducts}
-              setIsFinished={setIsFinished}
-              calculateNextStep={calculateNextStep}
             />
           )}
         </div>
