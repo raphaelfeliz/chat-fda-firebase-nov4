@@ -25,8 +25,6 @@ export function ProductResult({ products, onReset, selectedFacets }: ProductResu
             if (products.length > 0) {
                 setIsLoading(true);
                 try {
-                    const productAttributes = products.map(p => p.attributes);
-
                     const filters = Object.entries(selectedFacets).reduce((acc, [key, value]) => {
                         if (value) {
                             acc[key] = value;
@@ -35,7 +33,7 @@ export function ProductResult({ products, onReset, selectedFacets }: ProductResu
                     }, {} as {[key: string]: string});
 
 
-                    const response = await summarizeProducts({ products: productAttributes, ...filters });
+                    const response = await summarizeProducts({ products: products, selectedFacets: filters });
                     setSummary(response.summary);
                 } catch (error) {
                     console.error("Error fetching summary:", error);
