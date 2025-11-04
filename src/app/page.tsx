@@ -2,19 +2,23 @@
 'use client';
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { AppHeader } from '@/components/app-header';
-import { MainTabs } from '@/components/main-tabs';
 import { ProductResult } from '@/components/product-result';
 import { productCatalog, facets } from '@/lib/product_data';
 import type { Product, ProductFacet, SelectedFacets } from '@/lib/types';
 import { Footer } from '@/components/footer';
 import { Badge } from '@/components/ui/badge';
 import { X } from 'lucide-react';
+import { DeterministicFlow } from '@/components/deterministic-flow';
+import { ChatAiFlow } from '@/components/chat-ai-flow';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function Home() {
   const [selectedFacets, setSelectedFacets] = useState<SelectedFacets>({});
   const [currentQuestion, setCurrentQuestion] = useState<ProductFacet | null>(null);
   const [filteredProducts, setFilteredProducts] = useState<Product[]>(productCatalog);
   const [isFinished, setIsFinished] = useState(false);
+  const [activeTab, setActiveTab] = useState('deterministic');
+  const [aiAnswer, setAiAnswer] = useState<string | null>(null);
 
   const getOptionLabel = (attribute: string, value: string) => {
     const facet = facets.find(f => f.attribute === attribute);
@@ -139,7 +143,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <AppHeader />
+      <AppHeader activeTab={activeTab} onTabChange={setActiveTab} />
       <main className="flex-grow container mx-auto p-4 flex justify-center">
         <div className="w-full max-w-4xl">
             <div className="h-[72px] mb-4">
@@ -167,21 +171,34 @@ export default function Home() {
                     })}
                 </div>
             </div>
-            <MainTabs
-              isFinished={isFinished}
-              products={filteredProducts}
-              onReset={handleReset}
-              selectedFacets={selectedFacets}
-              currentQuestion={currentQuestion}
-              onFacetSelect={handleFacetSelect}
-              filteredProducts={filteredProducts}
-              getOptionsForQuestion={getOptionsForQuestion}
-              setSelectedFacets={setSelectedFacets}
-              calculateNextStep={calculateNextStep}
-              setIsFinished={setIsFinished}
-              setCurrentQuestion={setCurrentQuestion}
-              setFilteredProducts={setFilteredProducts}
-            />
+            
+            <Card className="w-full shadow-none border-none bg-transparent">
+              <CardContent className="p-0">
+                {activeTab === 'deterministic' && (
+                  isFinished ? (
+                    <ProductResult products={filteredProducts} onReset={handleReset} selectedFacets={selectedFacets} />
+                  ) : (
+                    <DeterministicFlow
+                        currentQuestion={currentQuestion}
+                        onFacetSelect={handleFacetSelect}
+                        getOptionsForQuestion={getOptionsForQuestion}
+                    />
+                  )
+                )}
+                {activeTab === 'chat' && (
+                  <ChatAiFlow 
+                      filteredProducts={filteredProducts} 
+                      setSelectedFacets={setSelectedFacets}
+                      onNewAnswer={setAiAnswer}
+                      calculateNextStep={calculateNextStep}
+                      setIsFinished={setIsFinished}
+                      setCurrentQuestion={setCurrentQuestion}
+                      setFilteredProducts={setFilteredProducts}
+                  />
+                )}
+              </CardContent>
+            </Card>
+
         </div>
       </main>
       <Footer />

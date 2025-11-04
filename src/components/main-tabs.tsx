@@ -48,16 +48,6 @@ export function MainTabs({
     <Card className="w-full shadow-none border-none bg-transparent">
         <CardContent className="p-0">
             <Tabs defaultValue="deterministic" className="w-full">
-                <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="deterministic">
-                        <Bot className="mr-2 h-4 w-4" />
-                        Guiado
-                    </TabsTrigger>
-                    <TabsTrigger value="chat">
-                        <Sparkles className="mr-2 h-4 w-4" />
-                        IA
-                    </TabsTrigger>
-                </TabsList>
                 <TabsContent value="deterministic" className="mt-6">
                     {isFinished ? (
                       <ProductResult products={filteredProducts} onReset={onReset} selectedFacets={selectedFacets} />
