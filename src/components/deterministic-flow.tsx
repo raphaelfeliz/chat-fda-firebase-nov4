@@ -1,7 +1,7 @@
 
 'use client';
 
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ProductFacet, SelectedFacets, Product } from '@/lib/types';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
@@ -25,13 +25,33 @@ export function DeterministicFlow({ currentQuestion, onFacetSelect, getOptionsFo
   }
 
   const getRepresentativeImage = (attribute: string, value: string): string | null => {
-    const tempFilters = { ...selectedFacets, [attribute]: value };
+    // When finding a representative image, we need to respect the product hierarchy.
+    // e.g. for "porta-correr", we should not show a "janela-correr"
+    const tempFilters: SelectedFacets = { ...selectedFacets };
+
+    // If the current question is about the 'sistema', we must ensure we respect the 'categoria'
+    if (attribute === 'sistema') {
+      const categoria = selectedFacets['categoria'];
+      if (categoria === 'porta' && value.startsWith('janela-')) {
+        // This is a window system option shown for a door, which is wrong.
+        // This case should ideally be handled by getOptionsForQuestion, but as a safeguard:
+        return null;
+      }
+      if (categoria === 'janela' && value.startsWith('porta-')) {
+        return null;
+      }
+    }
+    tempFilters[attribute] = value;
+    
     const firstMatch = productCatalog.find(product => {
       return Object.entries(tempFilters).every(([key, filterValue]) => {
         if (filterValue === null || filterValue === undefined) return true;
+        // Check if product has this attribute before comparing
+        if (!product.attributes.hasOwnProperty(key)) return false;
         return product.attributes[key] === filterValue;
       });
     });
+
     return firstMatch ? firstMatch.images[0] : null;
   };
 
