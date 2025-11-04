@@ -15,11 +15,6 @@ export default function Home() {
   const [filteredProducts, setFilteredProducts] = useState<Product[]>(productCatalog);
   const [isFinished, setIsFinished] = useState(false);
 
-  const getFacetLabel = (attribute: string) => {
-    const facet = facets.find(f => f.attribute === attribute);
-    return facet ? facet.question.replace('Qual', '').replace('O que você procura?', 'Tipo').trim() : attribute;
-  };
-
   const getOptionLabel = (attribute: string, value: string) => {
     const facet = facets.find(f => f.attribute === attribute);
     if (!facet) return value;
@@ -127,24 +122,20 @@ export default function Home() {
       <AppHeader />
       <main className="flex-grow container mx-auto p-4 flex justify-center">
         <div className="w-full max-w-4xl">
-            <div className="h-[60px] mb-4">
-              {hasSelections && (
+            <div className="h-[72px] mb-4">
                 <div className="flex flex-wrap gap-2 items-center">
-                    <span className="text-sm font-medium text-muted-foreground">Filtros:</span>
                     {Object.entries(selectedFacets).map(([key, value]) => {
                         if (value === null || value === undefined) return null;
                         return (
                             <Badge key={key} variant="secondary">
-                                <span className="font-normal">{getFacetLabel(key)}:</span>&nbsp;
                                 <span className="font-semibold">{getOptionLabel(key, value as string)}</span>
                             </Badge>
                         )
                     })}
                 </div>
-              )}
             </div>
           {isFinished ? (
-            <ProductResult products={filteredProducts} onReset={handleReset} />
+            <ProductResult products={filteredProducts} onReset={handleReset} selectedFacets={selectedFacets} />
           ) : (
             <MainTabs
               currentQuestion={currentQuestion}

@@ -1,6 +1,6 @@
 
 'use client';
-import type { Product } from '@/lib/types';
+import type { Product, SelectedFacets } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { ProductList } from './product-list';
@@ -12,9 +12,10 @@ import { useToast } from '@/hooks/use-toast';
 type ProductResultProps = {
   products: Product[];
   onReset: () => void;
+  selectedFacets: SelectedFacets;
 };
 
-export function ProductResult({ products, onReset }: ProductResultProps) {
+export function ProductResult({ products, onReset, selectedFacets }: ProductResultProps) {
     const [summary, setSummary] = useState('');
     const [isLoading, setIsLoading] = useState(true);
     const { toast } = useToast();
@@ -25,7 +26,16 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
                 setIsLoading(true);
                 try {
                     const productAttributes = products.map(p => p.attributes);
-                    const response = await summarizeProducts({ products: productAttributes });
+
+                    const filters = Object.entries(selectedFacets).reduce((acc, [key, value]) => {
+                        if (value) {
+                            acc[key] = value;
+                        }
+                        return acc;
+                    }, {} as {[key: string]: string});
+
+
+                    const response = await summarizeProducts({ products: productAttributes, ...filters });
                     setSummary(response.summary);
                 } catch (error) {
                     console.error("Error fetching summary:", error);
@@ -45,7 +55,7 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
         };
 
         fetchSummary();
-    }, [products, toast]);
+    }, [products, selectedFacets, toast]);
 
 
   return (
@@ -55,7 +65,7 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
         { (isLoading || summary) &&
           <CardDescription className="min-h-[20px] flex items-center justify-center">
               {isLoading ? (
-                  <div className="flex items-center justify-center gap-2 mt-2">
+                  <div className="flex items-center justify-center gap-2 mt-2 text-sm text-muted-foreground">
                       <Loader2 className="h-4 w-4 animate-spin" />
                       <span>Analisando...</span>
                   </div>
