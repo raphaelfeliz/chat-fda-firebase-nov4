@@ -1,23 +1,31 @@
 export type Product = {
   id: string;
-  categoria: string;
-  sistema: string;
-  persiana: string;
-  isMotorizada: boolean;
-  material: string;
-  minLargura: number;
-  maxLargura: number;
-  imageUrl: string;
+  name: string;
   description: string;
-  preco: number;
-  imageHint: string;
+  images: string[];
+  attributes: {
+    [key: string]: string;
+  };
+  whatsappUrl: string;
+  productUrl: string;
 };
 
-export type FilterChoices = {
-  categoria: string | null;
-  sistema: string | null;
-  persiana: string | null;
-  isMotorizada: boolean | null;
-  material: string | null;
-  largura: number | null;
+export type ProductFacet = {
+    id: string;
+    attribute: string;
+    question: string;
+    options: {
+        value: string;
+        label: string;
+        description: string;
+    }[];
+};
+
+export type FAQ = {
+    q: string;
+    a: string;
+};
+
+export type SelectedFacets = {
+    [key: string]: string | null;
 };

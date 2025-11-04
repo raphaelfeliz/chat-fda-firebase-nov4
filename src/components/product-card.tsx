@@ -1,69 +1,64 @@
-"use client";
+'use client';
 
 import Image from 'next/image';
 import type { Product } from '@/lib/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from '@/components/ui/dialog';
-import { ContactForm } from '@/components/contact-form';
-import { Tag } from 'lucide-react';
-import { useState } from 'react';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import Link from 'next/link';
 
 type ProductCardProps = {
   product: Product;
 };
 
 export function ProductCard({ product }: ProductCardProps) {
-    const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const whatsappMessage = `Olá! Tenho interesse no produto: ${product.name}. Poderia me passar mais informações?`;
+  const whatsappUrl = `${product.whatsappUrl}?text=${encodeURIComponent(whatsappMessage)}`;
+
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-transform transform hover:-translate-y-1 hover:shadow-xl">
       <CardHeader className="p-0">
-        <div className="relative aspect-video">
-          <Image
-            src={product.imageUrl}
-            alt={product.description}
-            data-ai-hint={product.imageHint}
-            fill
-            className="object-cover rounded-t-lg"
-          />
-        </div>
+        <Carousel className="w-full">
+            <CarouselContent>
+                {product.images.map((src, index) => (
+                    <CarouselItem key={index}>
+                        <div className="relative aspect-video">
+                            <Image
+                                src={src}
+                                alt={`${product.name} - imagem ${index + 1}`}
+                                fill
+                                className="object-cover rounded-t-lg"
+                            />
+                        </div>
+                    </CarouselItem>
+                ))}
+            </CarouselContent>
+            {product.images.length > 1 && (
+                <>
+                    <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
+                    <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
+                </>
+            )}
+        </Carousel>
         <div className="p-6">
-            <CardTitle>{product.persiana} {product.material}</CardTitle>
-            <CardDescription>{product.categoria} - Sistema {product.sistema}</CardDescription>
+            <CardTitle>{product.name}</CardTitle>
+            <CardDescription>Cód: {product.id}</CardDescription>
         </div>
       </CardHeader>
       <CardContent className="flex-grow p-6 pt-0">
         <p className="text-sm text-muted-foreground mb-4">{product.description}</p>
-        <div className="flex flex-wrap gap-2">
-            {product.isMotorizada && <Badge>Motorizada</Badge>}
-            <Badge variant="secondary">Largura: {product.minLargura}-{product.maxLargura} cm</Badge>
-        </div>
       </CardContent>
-      <CardFooter className="flex justify-between items-center bg-muted/30 p-4 border-t">
-        <div className="text-lg font-semibold text-foreground">
-          R$ {product.preco.toFixed(2)}
-        </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-                <Button>
-                    <Tag className="mr-2 h-4 w-4" />
-                    Obter Orçamento
-                </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
-                <DialogHeader>
-                    <DialogTitle>Solicitar Orçamento</DialogTitle>
-                    <DialogDescription>
-                        Preencha seus dados e um de nossos consultores entrará em contato com um orçamento para o produto '{product.persiana} {product.material}'.
-                    </DialogDescription>
-                </DialogHeader>
-                <ContactForm 
-                    productName={`${product.persiana} ${product.material}`} 
-                    onSuccess={() => setIsDialogOpen(false)}
-                />
-            </DialogContent>
-        </Dialog>
+      <CardFooter className="flex flex-col sm:flex-row justify-start items-stretch sm:items-center gap-2 bg-muted/30 p-4 border-t">
+        <Button asChild className="flex-grow">
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            Negociar no WhatsApp
+          </a>
+        </Button>
+        <Button asChild variant="outline" className="flex-grow">
+          <Link href={product.productUrl} target="_blank">
+            Ver Detalhes
+          </Link>
+        </Button>
       </CardFooter>
     </Card>
   );
