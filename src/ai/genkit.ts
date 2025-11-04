@@ -1,6 +1,6 @@
 import 'dotenv/config';
-import { genkit } from 'genkit';
-import { googleAI } from '@genkit-ai/google-genai';
+import {genkit} from 'genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 
 export const ai = genkit({
   plugins: [
@@ -8,7 +8,7 @@ export const ai = genkit({
       apiVersion: 'v1beta',
     }),
   ],
-  model: 'gemini-1.5-flash',
+  model: 'gemini-pro',
   enableTracingAndMetrics: true,
   logLevel: 'debug',
 });
