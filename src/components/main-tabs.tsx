@@ -8,9 +8,12 @@ import { DeterministicFlow } from '@/components/deterministic-flow';
 import { ChatAiFlow } from '@/components/chat-ai-flow';
 import { Card, CardContent } from '@/components/ui/card';
 import { Sparkles, Bot } from 'lucide-react';
-import { facets as allFacets } from '@/lib/product_data';
+import { ProductResult } from './product-result';
 
 type MainTabsProps = {
+  isFinished: boolean;
+  products: Product[];
+  onReset: () => void;
   currentQuestion: ProductFacet | null;
   onFacetSelect: (attribute: string, value: string) => void;
   selectedFacets: SelectedFacets;
@@ -24,6 +27,9 @@ type MainTabsProps = {
 };
 
 export function MainTabs({
+  isFinished,
+  products,
+  onReset,
   currentQuestion,
   onFacetSelect,
   selectedFacets,
@@ -53,11 +59,15 @@ export function MainTabs({
                     </TabsTrigger>
                 </TabsList>
                 <TabsContent value="deterministic" className="mt-6">
-                    <DeterministicFlow
-                        currentQuestion={currentQuestion}
-                        onFacetSelect={onFacetSelect}
-                        getOptionsForQuestion={getOptionsForQuestion}
-                    />
+                    {isFinished ? (
+                      <ProductResult products={filteredProducts} onReset={onReset} selectedFacets={selectedFacets} />
+                    ) : (
+                      <DeterministicFlow
+                          currentQuestion={currentQuestion}
+                          onFacetSelect={onFacetSelect}
+                          getOptionsForQuestion={getOptionsForQuestion}
+                      />
+                    )}
                 </TabsContent>
                 <TabsContent value="chat" className="mt-6">
                     <ChatAiFlow 

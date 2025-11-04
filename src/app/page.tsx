@@ -167,13 +167,13 @@ export default function Home() {
                     })}
                 </div>
             </div>
-          {isFinished ? (
-            <ProductResult products={filteredProducts} onReset={handleReset} selectedFacets={selectedFacets} />
-          ) : (
             <MainTabs
+              isFinished={isFinished}
+              products={filteredProducts}
+              onReset={handleReset}
+              selectedFacets={selectedFacets}
               currentQuestion={currentQuestion}
               onFacetSelect={handleFacetSelect}
-              selectedFacets={selectedFacets}
               filteredProducts={filteredProducts}
               getOptionsForQuestion={getOptionsForQuestion}
               setSelectedFacets={setSelectedFacets}
@@ -182,7 +182,6 @@ export default function Home() {
               setCurrentQuestion={setCurrentQuestion}
               setFilteredProducts={setFilteredProducts}
             />
-          )}
         </div>
       </main>
       <Footer />
