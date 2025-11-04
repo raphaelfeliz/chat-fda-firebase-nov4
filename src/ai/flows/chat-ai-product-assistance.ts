@@ -40,7 +40,12 @@ const ChatAiProductAssistanceInputSchema = z.object({
 
 export type ChatAiProductAssistanceInput = z.infer<typeof ChatAiProductAssistanceInputSchema>;
 
-const ExtractedAttributesSchema = z.record(z.string().nullable()).describe('A list of product attributes extracted from the user\'s question. For each available facet, the value should be the extracted value or null if not mentioned.');
+const extractedAttributesProperties = facets.reduce((acc, facet) => {
+  acc[facet.id] = z.string().nullable().describe(`The extracted value for the "${facet.attribute}" attribute (e.g., "${facet.options[0]?.value}"). Null if not mentioned.`);
+  return acc;
+}, {} as Record<string, z.ZodNullable<z.ZodString>>);
+
+const ExtractedAttributesSchema = z.object(extractedAttributesProperties).describe('A list of product attributes extracted from the user\'s question. For each available facet, the value should be the extracted value or null if not mentioned.');
 
 const ChatAiProductAssistanceOutputSchema = z.object({
   answer: z.string().describe('The AI answer to the user question. This should be based ONLY on the provided knowledge base. If the question is about products, guide the user to use the filters. If the question is not in the knowledge base, state that you cannot answer.'),

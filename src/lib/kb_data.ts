@@ -1,56 +1,68 @@
-export const knowledgeBase = `
-# Base de Conhecimento - FAQ Compacto
-# Regra Geral: Responda focando no que oferecemos. Use a seção "Limitações e Exceções" APENAS se o usuário perguntar diretamente sobre um desses itens.
+import { KB } from './types';
 
-## O que oferecemos
-
-### Disponibilidade de Modelos
-- Janelas: Modelos de correr (2, 3 ou 4 folhas) e maxim-ar. Opção com ventilação permanente para áreas de serviço.
-- Portas: Modelos de correr.
-
-### Medidas
-- Fabricamos todos os produtos sob medida, de acordo com a Largura x Altura fornecida pelo cliente.
-- Cada modelo possui limites de tamanho mínimo e máximo.
-
-### Perfil de Alumínio e Cores
-- Perfil: Linha Suprema (bitola de 25 mm).
-- Acabamento: Pintura eletrostática a pó ou anodizado.
-- Cores padrão: Branco, Preto, Bronze (fosco). Cores personalizadas sob consulta.
-
-### Vidros
-- Padrão: Vidro temperado de 6 mm.
-- Opção para maxim-ar: Vidro miniboreal de 3 ou 4 mm.
-
-### Acessórios
-- Marca: Udinese.
-- Opcionais: Tela mosquiteira, persiana integrada (manual ou motorizada com controle remoto).
-- O sentido de abertura das folhas é configurável.
-
-### Desempenho
-- Atendemos às normas de desempenho para ar, água e vento (Região III).
-- O desempenho acústico varia conforme o modelo.
-
-### Instalação
-- Não realizamos instalação, mas indicamos técnicos de confiança.
-- Métodos de fixação: Bucha e parafuso, chumbado com massa ou espuma expansiva.
-
-### Preço e Pagamento
-- Cálculo: Baseado nas medidas (Largura x Altura), não por m².
-- Formas de pagamento: PIX (5% de desconto) ou até 10x sem juros no cartão.
-- Condição: Pagamento integral no momento do pedido.
-
-### Prazos e Logística
-- Prazo de fabricação: Aprox. 30 dias úteis (Branco/Preto costuma ser mais rápido, Bronze pode demorar mais).
-- Entrega: Oferecemos entrega agendada e temos promoção de frete grátis.
-
-### Garantias e Políticas
-- Garantia: 30 dias.
-- Devolução: Não aplicável para produtos sob medida.
-- Problemas (ex: descoloração): Devem ser reportados no recebimento para acionar a garantia.
-
-## Limitações e Exceções (Apenas mencione se o usuário perguntar especificamente)
-- Tipos de porta que NÃO temos: Pivotantes, quadriculadas.
-- Tipos de vidro que NÃO trabalhamos: Duplo/insulado, low-E, laminado acústico.
-- Desempenho térmico: Nossos produtos não possuem perfis com "thermal break".
-- Pagamento na entrega: Não é uma opção.
-`;
+export const knowledgeBase: KB = [
+  {
+    q: "Quais modelos de janelas vocês oferecem?",
+    a: "Oferecemos janelas nos modelos de correr (com 2, 3 ou 4 folhas) e maxim-ar. Também temos opções com ventilação permanente, ideais para áreas de serviço."
+  },
+  {
+    q: "Quais modelos de portas vocês fabricam?",
+    a: "No momento, fabricamos portas no modelo de correr."
+  },
+  {
+    q: "Vocês trabalham com produtos sob medida?",
+    a: "Sim, todos os nossos produtos são fabricados sob medida. O cliente precisa fornecer a Largura e a Altura do vão."
+  },
+  {
+    q: "Qual o perfil de alumínio utilizado?",
+    a: "Utilizamos o perfil da Linha Suprema, que tem uma bitola (espessura) de 25 mm."
+  },
+  {
+    q: "Quais são as cores disponíveis?",
+    a: "Nossas cores padrão são Branco, Preto e Bronze (fosco), com acabamento em pintura eletrostática a pó ou anodizado. Também podemos trabalhar com cores personalizadas, mas isso precisa ser consultado."
+  },
+  {
+    q: "Qual tipo de vidro é usado nos produtos?",
+    a: "O padrão é o vidro temperado de 6 mm. Para janelas maxim-ar, temos a opção de vidro miniboreal de 3 ou 4 mm."
+  },
+  {
+    q: "É possível adicionar tela mosquiteira ou persiana?",
+    a: "Sim, oferecemos tela mosquiteira e persiana integrada como opcionais. A persiana pode ser de acionamento manual ou motorizada com controle remoto."
+  },
+  {
+    q: "Os produtos seguem as normas de desempenho?",
+    a: "Sim, nossos produtos atendem às normas de desempenho para ar, água e vento para a Região III."
+  },
+  {
+    q: "Vocês fazem a instalação?",
+    a: "Nós não realizamos a instalação, mas podemos indicar técnicos de confiança para o serviço."
+  },
+  {
+    q: "Como o preço é calculado?",
+    a: "O preço é calculado com base nas medidas totais do produto (Largura x Altura), e não por metro quadrado."
+  },
+  {
+    q: "Quais são as formas de pagamento?",
+    a: "Aceitamos PIX, com 5% de desconto, ou parcelamos em até 10x sem juros no cartão de crédito. O pagamento é integral no momento do pedido."
+  },
+  {
+    q: "Qual o prazo de fabricação e entrega?",
+    a: "O prazo de fabricação é de aproximadamente 30 dias úteis. Produtos nas cores Branco e Preto costumam ser mais rápidos, enquanto o Bronze pode demorar um pouco mais. Oferecemos entrega agendada e temos promoções de frete grátis."
+  },
+  {
+    q: "Qual a garantia dos produtos?",
+    a: "Oferecemos uma garantia de 30 dias para nossos produtos."
+  },
+  {
+    q: "Posso devolver um produto se não gostar?",
+    a: "Como os produtos são fabricados sob medida, não aceitamos devoluções."
+  },
+  {
+    q: "Vocês fabricam portas pivotantes ou quadriculadas?",
+    a: "Não, esses modelos não fazem parte da nossa linha de produção atual."
+  },
+  {
+    q: "Vocês trabalham com vidro duplo ou acústico?",
+    a: "Não, no momento trabalhamos apenas com vidro temperado padrão e miniboreal."
+  }
+];

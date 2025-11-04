@@ -9,7 +9,8 @@ import { Send, Bot, User, Loader2, Sparkles } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { chatAiProductAssistance } from '@/ai/flows/chat-ai-product-assistance';
-import { productCatalog, facets as allFacets, faq } from '@/lib/product_data';
+import { productCatalog, facets as allFacets } from '@/lib/product_data';
+import { knowledgeBase } from '@/lib/kb_data';
 import type { Product, SelectedFacets, ProductFacet } from '@/lib/types';
 
 type ChatAiFlowProps = {
@@ -60,7 +61,7 @@ export function ChatAiFlow({
       const response = await chatAiProductAssistance({
         question: input,
         relevantProducts: filteredProducts,
-        knowledgeBase: faq,
+        knowledgeBase: knowledgeBase,
         facets: allFacets
       });
 
