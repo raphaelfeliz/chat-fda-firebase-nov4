@@ -16,6 +16,8 @@ export default function Home() {
     let availableProducts = productCatalog.filter(product => {
       return Object.entries(currentFilters).every(([key, value]) => {
         if (value === null || value === undefined) return true;
+        // Handle cases where a facet might not be relevant for a product
+        if (!product.attributes.hasOwnProperty(key) && value) return false;
         return product.attributes[key] === value;
       });
     });
@@ -24,22 +26,48 @@ export default function Home() {
     let nextFilters = { ...currentFilters };
 
     for (const facet of facets) {
-      if (nextFilters[facet.attribute] === undefined || nextFilters[facet.attribute] === null) {
-        const options = [...new Set(availableProducts.map(p => p.attributes[facet.attribute]).filter(Boolean))];
+        // If facet is not yet selected
+        if (nextFilters[facet.attribute] === undefined || nextFilters[facet.attribute] === null) {
+            const relevantProductsForFacet = productCatalog.filter(product => {
+                return Object.entries(nextFilters).every(([key, value]) => {
+                    if (value === null || value === undefined) return true;
+                    if (!product.attributes.hasOwnProperty(key) && value) return false;
+                    return product.attributes[key] === value;
+                });
+            });
 
-        if (options.length > 1) {
-          nextQuestion = facet;
-          break; 
-        } else if (options.length === 1) {
-          nextFilters[facet.attribute] = options[0];
-          availableProducts = availableProducts.filter(p => p.attributes[facet.attribute] === options[0]);
-        } else {
-           nextQuestion = facet;
-           break;
+            const options = [...new Set(relevantProductsForFacet.map(p => p.attributes[facet.attribute]).filter(Boolean))];
+            
+            // Check if this facet is applicable for the current product selection
+            const isApplicable = availableProducts.some(p => p.attributes.hasOwnProperty(facet.attribute));
+
+            if (isApplicable && options.length > 1) {
+                nextQuestion = facet;
+                break;
+            } else if (isApplicable && options.length === 1) {
+                if(nextFilters[facet.attribute] === null || nextFilters[facet.attribute] === undefined) {
+                  nextFilters[facet.attribute] = options[0];
+                  // Re-filter products with the new auto-selected facet for the next iteration
+                  availableProducts = availableProducts.filter(p => p.attributes[facet.attribute] === options[0]);
+                }
+            } else if (!isApplicable) {
+                // If not applicable, set it to a "not applicable" state and continue
+                nextFilters[facet.attribute] = null;
+            }
         }
-      }
     }
     
+    // Final check for finish state
+    const isDone = facets.every(facet => {
+      const val = nextFilters[facet.attribute];
+      return val !== undefined;
+    });
+
+    if (isDone) {
+      nextQuestion = null;
+    }
+
+
     return { nextQuestion, availableProducts, nextFilters };
   }, []);
 
@@ -55,17 +83,8 @@ export default function Home() {
     const newFilters: SelectedFacets = { ...selectedFacets, [attribute]: value };
     
     let result = calculateNextStep(newFilters);
-    let updatedFilters = result.nextFilters;
     
-    // Loop for auto-selection
-    while (result.nextQuestion && [...new Set(result.availableProducts.map(p => p.attributes[result.nextQuestion!.attribute]).filter(Boolean))].length === 1) {
-      const nextAttr = result.nextQuestion.attribute;
-      const singleOption = [...new Set(result.availableProducts.map(p => p.attributes[nextAttr]).filter(Boolean))][0];
-      updatedFilters[nextAttr] = singleOption;
-      result = calculateNextStep(updatedFilters);
-    }
-    
-    setSelectedFacets(updatedFilters);
+    setSelectedFacets(result.nextFilters);
     setFilteredProducts(result.availableProducts);
     setCurrentQuestion(result.nextQuestion);
     setIsFinished(!result.nextQuestion);
@@ -116,7 +135,7 @@ export default function Home() {
         </div>
       </main>
       <footer className="text-center p-4 text-muted-foreground text-sm">
-        <p>&copy; {new Date().getFullYear()} Fábrica do Alumínio. Todos os direitos reservados.</p>
+        <p>&copy; 2024 Fábrica do Alumínio. Todos os direitos reservados.</p>
       </footer>
     </div>
   );
