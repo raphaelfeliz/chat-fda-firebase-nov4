@@ -20,9 +20,6 @@ export function ProductResult({ products, onReset }: ProductResultProps) {
       <CardContent className="px-0">
         <div className="space-y-8">
             <ProductList products={products} />
-            <div className="text-center pt-4 mt-4 border-t">
-                <Button onClick={onReset} size="lg">Começar Novamente</Button>
-            </div>
         </div>
       </CardContent>
     </Card>

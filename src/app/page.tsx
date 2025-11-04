@@ -121,6 +121,8 @@ export default function Home() {
     setSelectedFacets(nextFilters);
     setIsFinished(false);
   };
+
+  const hasActiveFilters = Object.values(selectedFacets).some(v => v !== null && v !== undefined);
   
   const getOptionsForQuestion = (facet: ProductFacet) => {
     const tempFiltered = productCatalog.filter(product => {
@@ -142,6 +144,15 @@ export default function Home() {
         <div className="w-full max-w-4xl">
             <div className="h-[72px] mb-4">
                 <div className="flex flex-wrap gap-2 items-center">
+                    {(hasActiveFilters || isFinished) && (
+                        <Badge
+                          variant="secondary"
+                          onClick={handleReset}
+                          className="cursor-pointer"
+                        >
+                          <span className="font-semibold">Começar Novamente</span>
+                        </Badge>
+                    )}
                     {facets.map(({ attribute }) => {
                         const value = selectedFacets[attribute];
                         if (value === null || value === undefined) return null;
