@@ -8,6 +8,7 @@ import { productCatalog, facets } from '@/lib/product_data';
 import type { Product, ProductFacet, SelectedFacets } from '@/lib/types';
 import { Footer } from '@/components/footer';
 import { Badge } from '@/components/ui/badge';
+import { X } from 'lucide-react';
 
 export default function Home() {
   const [selectedFacets, setSelectedFacets] = useState<SelectedFacets>({});
@@ -21,8 +22,6 @@ export default function Home() {
     const option = facet.options.find(o => o.value === value);
     return option ? option.label : value;
   };
-
-  const hasSelections = Object.values(selectedFacets).some(v => v !== null && v !== undefined);
 
   const calculateNextStep = useCallback((currentFilters: SelectedFacets): { nextQuestion: ProductFacet | null; availableProducts: Product[]; nextFilters: SelectedFacets } => {
     let availableProducts = productCatalog.filter(product => {
@@ -95,6 +94,25 @@ export default function Home() {
     setCurrentQuestion(result.nextQuestion);
     setIsFinished(!result.nextQuestion);
   };
+  
+  const handleRemoveFacet = (attributeToRemove: string) => {
+    const facetIndexToRemove = facets.findIndex(f => f.attribute === attributeToRemove);
+    if (facetIndexToRemove === -1) return;
+
+    const newFilters: SelectedFacets = {};
+    for (let i = 0; i < facetIndexToRemove; i++) {
+        const facet = facets[i];
+        if (selectedFacets[facet.attribute]) {
+            newFilters[facet.attribute] = selectedFacets[facet.attribute];
+        }
+    }
+
+    const { nextQuestion, availableProducts, nextFilters } = calculateNextStep(newFilters);
+    setCurrentQuestion(nextQuestion);
+    setFilteredProducts(availableProducts);
+    setSelectedFacets(nextFilters);
+    setIsFinished(false);
+  };
 
   const handleReset = () => {
     const { nextQuestion, availableProducts, nextFilters } = calculateNextStep({});
@@ -124,11 +142,15 @@ export default function Home() {
         <div className="w-full max-w-4xl">
             <div className="h-[72px] mb-4">
                 <div className="flex flex-wrap gap-2 items-center">
-                    {Object.entries(selectedFacets).map(([key, value]) => {
+                    {facets.map(({ attribute }) => {
+                        const value = selectedFacets[attribute];
                         if (value === null || value === undefined) return null;
                         return (
-                            <Badge key={key} variant="secondary">
-                                <span className="font-semibold">{getOptionLabel(key, value as string)}</span>
+                            <Badge key={attribute} variant="secondary">
+                                <span className="font-semibold">{getOptionLabel(attribute, value as string)}</span>
+                                <button onClick={() => handleRemoveFacet(attribute)} className="ml-2 rounded-full hover:bg-black/10 p-0.5">
+                                    <X size={14} />
+                                </button>
                             </Badge>
                         )
                     })}
