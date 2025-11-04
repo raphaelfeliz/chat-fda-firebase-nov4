@@ -46,7 +46,10 @@ export function ChatAiFlow({ allProducts }: ChatAiFlowProps) {
     setIsLoading(true);
 
     try {
-      const productsForAI = allProducts.map(({ imageHint, preco, ...rest }) => rest);
+      const productsForAI = allProducts.map(({ imageHint, preco, ...rest }) => ({
+        ...rest,
+        imageUrl: rest.imageUrl || undefined
+      }));
       
       const response = await chatAiProductAssistance({
         question: input,
