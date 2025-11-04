@@ -57,19 +57,12 @@ export function ChatAiFlow({
     setIsLoading(true);
 
     try {
-      console.log("Sending to AI:", {
-        question: input,
-        relevantProducts: filteredProducts,
-        knowledgeBase: faq,
-        facets: allFacets
-      });
       const response = await chatAiProductAssistance({
         question: input,
         relevantProducts: filteredProducts,
         knowledgeBase: faq,
         facets: allFacets
       });
-      console.log("Received from AI:", response);
 
       const assistantMessage: Message = { role: 'assistant', content: response.answer };
       setMessages(prev => [...prev, assistantMessage]);
