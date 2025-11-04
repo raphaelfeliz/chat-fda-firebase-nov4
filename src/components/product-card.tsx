@@ -3,61 +3,58 @@
 
 import Image from 'next/image';
 import type { Product } from '@/lib/types';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import Link from 'next/link';
+import { Badge } from '@/components/ui/badge';
+import { facets } from '@/lib/product_data';
 
 type ProductCardProps = {
   product: Product;
 };
 
-export function ProductCard({ product }: ProductCardProps) {
-  const whatsappMessage = `Olá! Tenho interesse no produto: ${product.name}. Poderia me passar mais informações?`;
-  const whatsappUrl = `${product.whatsappUrl}?text=${encodeURIComponent(whatsappMessage)}`;
+const getOptionLabel = (attribute: string, value: string) => {
+  const facet = facets.find(f => f.attribute === attribute);
+  if (!facet) return value;
+  const option = facet.options.find(o => o.value === value);
+  return option ? option.label : value;
+};
 
+export function ProductCard({ product }: ProductCardProps) {
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-transform transform hover:-translate-y-1 hover:shadow-xl">
-      <CardHeader className="p-0 relative flex-grow">
+    <div className="text-left rounded-lg border bg-card hover:bg-accent hover:border-primary transition-all group w-full overflow-hidden">
+      <div className="relative aspect-square w-full">
         <Carousel className="w-full h-full">
-            <CarouselContent className="h-full">
-                {product.images.map((src, index) => (
-                    <CarouselItem key={index} className="h-full">
-                        <div className="relative h-full p-4">
-                            <Image
-                                src={src}
-                                alt={`${product.name} - imagem ${index + 1}`}
-                                fill
-                                className="object-contain rounded-t-lg"
-                            />
-                        </div>
-                    </CarouselItem>
-                ))}
-            </CarouselContent>
-            {product.images.length > 1 && (
-                <>
-                    <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
-                    <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
-                </>
-            )}
+          <CarouselContent className="h-full">
+            {product.images.map((src, index) => (
+              <CarouselItem key={index} className="h-full">
+                <div className="relative h-full p-4">
+                  <Image
+                    src={src}
+                    alt={`${product.name} - imagem ${index + 1}`}
+                    fill
+                    className="object-contain rounded-t-lg"
+                  />
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          {product.images.length > 1 && (
+            <>
+              <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
+              <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
+            </>
+          )}
         </Carousel>
-        
-      </CardHeader>
-      <CardContent className="p-6 pt-2">
-        <CardTitle className="text-base leading-tight">{product.name}</CardTitle>
-      </CardContent>
-      <CardFooter className="flex flex-col sm:flex-row justify-start items-stretch sm:items-center gap-2 p-4 border-t">
-        <Button asChild className="flex-grow">
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-            WhatsApp
-          </a>
-        </Button>
-        <Button asChild variant="outline" className="flex-grow">
-          <Link href={product.productUrl} target="_blank">
-            Ver Detalhes
-          </Link>
-        </Button>
-      </CardFooter>
-    </Card>
+      </div>
+      <div className="p-3 bg-primary text-primary-foreground">
+        <h3 className="font-semibold text-center text-sm mb-2">{product.name}</h3>
+        <div className="flex flex-wrap gap-1 justify-center">
+            {Object.entries(product.attributes).map(([key, value]) => (
+                <Badge key={key} variant="secondary" className="text-xs bg-white/20 border-none text-primary-foreground">
+                    {getOptionLabel(key, value)}
+                </Badge>
+            ))}
+        </div>
+      </div>
+    </div>
   );
 }
