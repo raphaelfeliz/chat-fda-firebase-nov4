@@ -18,17 +18,17 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Card className="flex flex-col h-full overflow-hidden transition-transform transform hover:-translate-y-1 hover:shadow-xl">
-      <CardHeader className="p-0">
-        <Carousel className="w-full">
-            <CarouselContent>
+      <CardHeader className="p-0 relative flex-grow">
+        <Carousel className="w-full h-full">
+            <CarouselContent className="h-full">
                 {product.images.map((src, index) => (
-                    <CarouselItem key={index}>
-                        <div className="relative aspect-video">
+                    <CarouselItem key={index} className="h-full">
+                        <div className="relative h-full p-4">
                             <Image
                                 src={src}
                                 alt={`${product.name} - imagem ${index + 1}`}
                                 fill
-                                className="object-cover rounded-t-lg"
+                                className="object-contain rounded-t-lg"
                             />
                         </div>
                     </CarouselItem>
@@ -43,7 +43,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </Carousel>
         
       </CardHeader>
-      <CardContent className="flex-grow p-6">
+      <CardContent className="p-6 pt-2">
         <CardTitle className="text-base leading-tight">{product.name}</CardTitle>
       </CardContent>
       <CardFooter className="flex flex-col sm:flex-row justify-start items-stretch sm:items-center gap-2 p-4 border-t">
