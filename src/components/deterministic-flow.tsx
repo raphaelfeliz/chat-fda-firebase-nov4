@@ -3,7 +3,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ProductFacet, SelectedFacets, Product } from '@/lib/types';
-import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 
 type DeterministicFlowProps = {
@@ -52,7 +51,7 @@ export function DeterministicFlow({ currentQuestion, onFacetSelect, getOptionsFo
       });
     });
 
-    return firstMatch ? firstMatch.images[0] : null;
+    return firstMatch ? firstMatch.images[0] : 'https://storage.googleapis.com/ai-studio-bucket-632357271427-us-west1/assets/images/placeholder.png';
   };
 
   const options = getOptionsForQuestion(currentQuestion);
@@ -74,12 +73,14 @@ export function DeterministicFlow({ currentQuestion, onFacetSelect, getOptionsFo
                     >
                         <div className="relative aspect-square w-full">
                            {imageUrl ? (
-                                <Image
-                                    src={imageUrl}
-                                    alt={option.label}
-                                    fill
-                                    className="object-cover"
-                                />
+                                <div className="relative h-full p-4">
+                                    <Image
+                                        src={imageUrl}
+                                        alt={option.label}
+                                        fill
+                                        className="object-contain"
+                                    />
+                                </div>
                            ) : <div className="bg-muted h-full w-full"></div>}
                         </div>
                         <div className="p-3 bg-primary text-primary-foreground">
